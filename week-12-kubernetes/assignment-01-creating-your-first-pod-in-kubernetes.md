@@ -115,6 +115,7 @@ If no logs appear, add a caption stating that the command completed without outp
 **Goal**
 
 Share your Kubernetes learning progress on WhatsApp Status, including your generated DMI leaderboard progress link.
+![alt text](screenshots/linkedinpost-01.png)
 
 **Steps**
 

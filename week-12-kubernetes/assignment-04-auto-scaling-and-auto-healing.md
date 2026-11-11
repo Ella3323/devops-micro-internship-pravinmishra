@@ -34,7 +34,7 @@ Create and enter a dedicated directory for the auto-scaling lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/autoscaling`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS1.png)
 
 ---
 
@@ -66,25 +66,25 @@ Create a Deployment with two replicas, delete one Pod, and observe Kubernetes cr
 
 #### Screenshot 2 — Completed `autohealing-deployment.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS2.png)
 
 ---
 
 #### Screenshot 3 — Output of `kubectl get pods` showing two running Pods before deletion
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS3.png)
 
 ---
 
 #### Screenshot 4 — Output of the `kubectl delete pod` command
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS4.png)
 
 ---
 
 #### Screenshot 5 — Output of `kubectl get pods` showing the replacement Pod and two running Pods
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS5.png)
 
 ---
 
@@ -118,13 +118,13 @@ Create a Deployment with CPU resource requests and limits so that HPA can calcul
 
 #### Screenshot 6 — Completed `hpa-deployment.yaml` manifest showing CPU requests and limits
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS6.png)
 
 ---
 
 #### Screenshot 7 — Output showing `nginx-deployment` and its running Pods
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS7.png)
 
 ---
 
@@ -132,7 +132,7 @@ Add your screenshot here.
 
 **1. What does `cpu: "100m"` mean?**
 
-A CPU request is the amount of CPU guaranteed to the container. Kubernetes uses it when scheduling, placing the Pod only on a node with enough free CPU, and reserves that amount for it. In this Deployment, each Pod is guaranteed 100m.
+100m means 100 millicores, which is one-tenth (0.1) of a CPU core. Kubernetes measures CPU in millicores, where 1000m equals one full core. So cpu: "100m" asks for 10% of a single core for this container
 
 ---
 
@@ -166,7 +166,7 @@ Ensure the cluster can collect resource metrics for the HPA.
 
 #### Screenshot 8 — Output showing Metrics Server running, or `kubectl top pods` displaying Pod metrics
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS8.png)
 
 ---
 
@@ -186,7 +186,7 @@ The HPA can’t read CPU usage, so its TARGETS column shows <unknown>, and it ca
 
 **3. What does `kubectl top pods` help you check?**
 
-Add your answer here.
+It shows the current CPU (in millicores) and memory usage of each Pod. In this lab, it confirmed that Metrics Server was collecting data: it showed CPU and memory values for both nginx-deployment Pods and both demo-autohealing Pods (for example 0m CPU and 6Mi memory while idle). It’s also a quick way to see which Pods are busy, for example during a CPU-load test.
 
 ---
 
@@ -200,13 +200,13 @@ Create an HPA that keeps at least two Pods running and can scale up to five Pods
 
 #### Screenshot 9 — The imperative command output OR completed `hpa-nginx.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS9.png)
 
 ---
 
 #### Screenshot 10 — Output of `kubectl get hpa` and the relevant `kubectl describe hpa` command
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-04-SS10.png)
 
 ---
 
@@ -250,13 +250,13 @@ Task status: Add your status here.
 
 #### Screenshot 11 — Terminal showing the CPU-load command running inside the selected Pod
 
-Add your screenshot here if completed.
+![alt text](screenshots/ASSIGNMENT-04-SS11.png)
 
 ---
 
 #### Screenshot 12 — Output of `kubectl get hpa` and `kubectl get pods` while HPA evaluates or changes the replica count
 
-Add your screenshot here if completed.
+![alt text](screenshots/ASSIGNMENT-04-SS12.png)
 
 ---
 
@@ -266,19 +266,19 @@ Complete these answers only if you perform the optional test.
 
 **1. Did the HPA change the number of Pods? Explain what you observed.**
 
-Add your answer here.
+Yes. I started a CPU-heavy process (yes > /dev/null) inside one nginx-deployment Pod, which pushed that Pod to its CPU limit. kubectl get hpa then showed cpu: 100%/50%: average utilization across the Pods was double the 50% target. The HPA increased the replica count from 2 to 4. kubectl get pods showed two new Pods, nginx-deployment-54df8fc6f5-dmkvm and nginx-deployment-54df8fc6f5-rzc25, both 1/1 Running and only 59 seconds old, alongside the original two Pods, which were 58 minutes old. The new count matches the HPA’s calculation: 2 Pods × (100% ÷ 50%) = 4, which stays within the maximum of 5.
 
 ---
 
 **2. If scaling did not happen, what are two possible reasons?**
 
-Add your answer here, or write “Not applicable — scaling occurred.”
+scaling occurred.
 
 ---
 
 **3. Why is automatic scale-down useful after traffic decreases?**
 
-Add your answer here.
+Extra Pods keep reserving CPU and memory even when they’re idle, which wastes cluster capacity and, in the cloud, money. Once the load stops, the HPA automatically reduces the replica count back towards the minimum of 2, freeing those resources without anyone having to do it by hand. It scales down gradually, using a stabilization window of about 5 minutes, so it doesn’t remove Pods too quickly if traffic briefly returns.
 
 ---
 
@@ -288,11 +288,11 @@ Add your answer here.
 
 #### Screenshot 13 — Published LinkedIn post showing your name, the required explanation, and the attached Kubernetes screenshot
 
-Add your screenshot here.
+![alt text](screenshots/linkedinpost-04.png)
 
 #### Linkedin Post Link
 
-Add your link here
+https://www.linkedin.com/feed/update/urn:li:activity:7524315881053552640/
 
 ---
 

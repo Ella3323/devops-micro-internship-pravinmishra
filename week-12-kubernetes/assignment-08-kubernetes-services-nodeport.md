@@ -27,10 +27,10 @@ Add your screenshot here.
 **1. What is the difference between ClusterIP and NodePort?**
 
 Add your answer here.
-
+A ClusterIP Service gets a stable virtual IP that’s reachable only from inside the cluster, so Pods can talk to each other. A NodePort Service includes everything ClusterIP provides, and also opens the same port (by default in the range 30000–32767) on every node in the cluster. Traffic arriving at any node’s IP on that port is forwarded to the Service, which makes it reachable from outside the cluster
 **2. What does a NodePort Service allow users to do?**
 
-Add your answer here.
+It lets users and systems outside the cluster reach an application by connecting to <node-ip>:<node-port>, without a cloud load balancer. The Service then forwards each request to one of the matching, ready Pods. It’s useful for labs, development and on-premises clusters
 
 ---
 
@@ -56,15 +56,15 @@ Add your screenshot here.
 
 **1. Which label will the NodePort Service use to find the NGINX Pods?**
 
-Add your answer here.
+app: nginx, the label applied to every Pod by the Deployment’s template and matched by the Service’s selector.
 
 **2. Why must the Pods be ready before they can receive Service traffic?**
 
-Add your answer here.
+A Service only routes traffic to endpoints marked ready. A Pod becomes ready when its readiness probe (an HTTP GET to / on port 80) succeeds, which confirms NGINX can serve requests. Until then, the Service excludes it, so users aren’t sent to a Pod that is still starting up or not working
 
 **3. What port does the NGINX container listen on?**
 
-Add your answer here.
+Port 80
 
 ---
 
@@ -90,19 +90,19 @@ Add your screenshot here.
 
 **1. What is the purpose of `type: NodePort`?**
 
-Add your answer here.
+It tells Kubernetes to expose the Service on a port on every node, in addition to giving it an internal ClusterIP. External clients can then reach the application at any node’s IP on that port.
 
 **2. What is the difference between `port`, `targetPort`, and `nodePort`?**
 
-Add your answer here.
+port (80) is the Service’s own port, used with its ClusterIP inside the cluster. targetPort (80) is the port on the backend Pods where traffic is delivered, the port NGINX listens on. nodePort is the port opened on every node for outside access. The full path is: <node-ip>:<nodePort>, then the Service (port 80), then a ready Pod (targetPort 80).
 
 **3. What NodePort was assigned or selected in your environment?**
 
-Add your answer here.
+Kubernetes automatically assigned NodePort 31209, shown as 80:31209/TCP in the Service’s PORT(S) column. Clients outside the cluster reach the Service at <node-ip>:31209, which forwards to the Service’s port 80, and then to port 80 on a ready NGINX Pod.
 
 **4. Why do Service endpoints need ready Pods?**
 
-Add your answer here.
+The Service only forwards traffic to endpoints that are ready. If no matching Pod is ready, the Service has nowhere to send requests, and the NodePort can’t reach the application, even though the port is open on the node.
 
 ---
 
@@ -136,15 +136,15 @@ Add your screenshot here.
 
 **1. Which node IP and NodePort did you test?**
 
-Add your answer here.
+I tested the node’s INTERNAL-IP, 172.18.0.3, on NodePort 31209. From my laptop I also tried localhost:31209.
 
 **2. Was your laptop able to reach the NodePort directly? Explain your result.**
 
-Add your answer here.
+No. curl to http://172.18.0.3:31209 timed out after 5 seconds, and curl to http://localhost:31209 failed with “Could not connect to server”. My cluster runs on Docker Desktop, where the Kubernetes node (desktop-control-plane) is itself a container on Docker’s private network (172.18.x.x) inside WSL2. Windows has no direct route to that network, and this Docker Desktop setup doesn’t forward NodePorts to localhost. The NodePort itself was working: the Service had two ready endpoints, and the same request from the tester Pod inside the cluster returned the NGINX page.
 
 **3. Why can external NodePort access behave differently in Minikube, kind, Docker Desktop, and cloud clusters?**
 
-Add your answer here.
+A NodePort is only reachable if the client can reach the node’s IP. In Minikube, the node runs in a VM or container with its own network, so minikube service is often needed to create an access URL. In kind and some Docker Desktop setups, nodes are containers on a private Docker network that the host can’t route to directly, as I saw in this lab. In cloud clusters, nodes may have public IPs, but firewalls or security groups must allow the NodePort range, and nodes in private subnets aren’t reachable from the internet at all. So the Service can work correctly while external access still depends on the environment’s networking.
 
 ---
 
@@ -178,15 +178,15 @@ Add your screenshot here.
 
 **1. Why did the Service endpoints become empty?**
 
-Add your answer here.
+I changed the Service selector to app: does-not-match, but the NGINX Pods are labelled app: nginx. With no Pods matching, Kubernetes removed every address from the Service’s EndpointSlice, even though the Pods were still running and Ready.
 
 **2. Why is NodePort only useful when matching ready Pods exist?**
 
-Add your answer here.
+A NodePort is just an entry point on the node. Traffic arriving at 172.18.0.3:31209 is forwarded to the Service, which can only send it to ready Pods that match its selector. With no matching ready Pods, the port is still open, but there’s nothing to deliver requests to, so the connection is refused, as I saw from the tester Pod.
 
 **3. How did you restore the backend connectivity?**
 
-Add your answer here.
+I reapplied the original manifest, 01-nginx-svc-nodeport.yaml, which sets the selector back to app: nginx. The two NGINX Pod IPs returned to the EndpointSlice with ready: true, and the same request from tester to 172.18.0.3:31209 returned the NGINX page again.
 
 ---
 
@@ -212,15 +212,17 @@ Add your screenshot here.
 
 **1. What happened after you deleted one Pod?**
 
-Add your answer here.
+I deleted nginx-deployment-86d6b6986b-nqsfj (IP 10.244.0.6) while requests were being sent to the NodePort every two seconds. Kubernetes immediately created a replacement Pod, nginx-deployment-86d6b6986b-6x7vs, with a new IP, 10.244.0.8. It passed its readiness probe and reached 1/1 Running. The other Pod, nginx-deployment-86d6b6986b-r5qf6 (10.244.0.4), kept running throughout. The Service’s EndpointSlice then listed 10.244.0.4 and 10.244.0.8, both with ready: true, and the deleted Pod’s IP, 10.244.0.6, was gone.
+
+Every request to 172.18.0.3:31209 kept returning HTTP/1.1 200 OK during the deletion and replacement, so there was no interruption
 
 **2. Which Kubernetes resource created the replacement Pod?**
 
-Add your answer here.
+The ReplicaSet managed by nginx-deployment (identified by the hash 86d6b6986b, which all three Pods share). It continuously compares the desired count (replicas: 2) with the number of running Pods. When it counted only one, it created a new Pod from its template straight away to restore two.
 
 **3. Why can the NodePort Service continue working during Pod churn?**
 
-Add your answer here.
+Clients never talk to a Pod directly. They send requests to the node’s IP and NodePort (172.18.0.3:31209), which forwards them to the Service, which routes them to whichever matching Pods are ready. When one Pod was deleted, the other ready Pod kept serving traffic. Kubernetes then updated the Service’s EndpointSlice automatically, removing the old Pod’s IP and adding the replacement’s once it passed its readiness probe. The NodePort and the Service’s ClusterIP never changed, so clients didn’t need to do anything.
 
 ---
 

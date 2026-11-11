@@ -26,15 +26,15 @@ Add your screenshot here.
 
 **1. Why does this lab use a cloud-capable Kubernetes environment such as AKS for the LoadBalancer Service?**
 
-Add your answer here.
+A Service of type LoadBalancer doesn’t create a load balancer by itself. It asks the cloud provider to create one. AKS includes Azure’s cloud-provider integration, so when the Service is created, Azure automatically provisions a real load balancer and a public IP address that anyone on the internet can reach. Local clusters such as Docker Desktop or kind have no cloud provider behind them, so they can’t provision a real public endpoint. In my earlier NodePort lab, for example, my laptop couldn’t even reach the local node directly
 
 **2. What Azure resources can Kubernetes provision when a LoadBalancer Service is created?**
 
-Add your answer here.
+AKS configures an Azure Load Balancer for the Service, including a frontend IP configuration, load-balancing rules for the Service’s port (80), and health probes that check the backend nodes. It also creates a public IP address resource and attaches it to the load balancer’s frontend, and it updates the network security group rules so internet traffic on that port can reach the nodes. These resources are created in the cluster’s managed node resource group (MC_rg-pamela-aks-lb3_aks-pamela-lb_southafricanorth).
 
 **3. Why is it important to delete unused AKS resources after the lab?**
 
-Add your answer here.
+AKS resources are billed while they exist, mainly the node VM, the load balancer and the public IP, even when nothing is using them. Leaving them running wastes money, and in a shared subscription it adds cost to someone else’s bill. Keeping everything for the lab in one Resource Group means a single az group delete removes the cluster, its node resource group, the load balancer and the public IP together, so nothing keeps charging afterwards.
 
 ---
 
@@ -54,11 +54,12 @@ Add your screenshot here.
 
 **1. Why is it useful to keep Kubernetes manifests organized in dedicated directories?**
 
-Add your answer here.
+Keeping each lab’s manifests in its own directory, such as ~/k8s-labs/services/loadbalancer, keeps related files together and separate from other labs, so they’re easy to find, review and reuse. It reduces the risk of accidentally applying the wrong file to the cluster, which matters even more on a real cloud cluster like AKS, where mistakes can affect public resources and cost money. An organized folder also works well with Git for tracking changes, and lets a whole set of manifests be applied at once with kubectl apply -f
 
 **2. What are the names of the main Deployment and LoadBalancer Service YAML files you will create in this assignment?**
 
-Add your answer here.
+00-nginx-deploy.yaml: the NGINX Deployment, with readiness and liveness probes
+01-nginx-svc-loadbalancer.yaml: the LoadBalancer Service that exposes NGINX through a public IP
 
 ---
 
@@ -84,15 +85,15 @@ Add your screenshot here.
 
 **1. Why must Pods be ready before they should receive public traffic?**
 
-Add your answer here.
+A Pod can be Running while NGINX is still starting up or can’t yet serve requests. If the load balancer sent public traffic to it then, real users would get errors or timeouts. Waiting for readiness means internet users are only ever sent to Pods that have proven they can respond.
 
 **2. What is the role of the readiness probe in this Deployment?**
 
-Add your answer here.
+Every 5 seconds, it sends an HTTP GET to / on port 80. When it succeeds, the Pod is marked Ready, added to the Service’s ready endpoints, and starts receiving traffic from the load balancer. If it fails three times in a row, the Pod is marked NotReady and removed from routing until it recovers. During a rolling update, it also stops new Pods replacing old ones until they’re ready.
 
 **3. What is the role of the liveness probe in this Deployment?**
 
-Add your answer here.
+Every 10 seconds (after an initial 10-second delay), it checks / on port 80 to confirm NGINX is still responding. If it fails three times in a row, Kubernetes restarts the container automatically, so a frozen or stuck NGINX process recovers without anyone stepping in.
 
 ---
 
