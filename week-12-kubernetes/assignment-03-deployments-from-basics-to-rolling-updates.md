@@ -163,7 +163,7 @@ I also scaled my Deployment from two Pods to five and back to two!
 #### Screenshot 12 — Published WhatsApp Status showing your Kubernetes Deployment message and generated DMI leaderboard progress link
 
 
-A draft or editing screen is not sufficient.
+
 
 ---
 
@@ -171,7 +171,15 @@ A draft or editing screen is not sufficient.
 
 Write a short note explaining how Deployments manage ReplicaSets, perform rolling updates and rollbacks, and scale Pods.
 
-Add your answer here.
+A Kubernetes Deployment manages the lifecycle of application Pods and ensures that the desired number of replicas are running.
+
+1. Managing ReplicaSets: A Deployment creates and manages ReplicaSets, which maintain the desired number of identical Pods. When an application's configuration changes, the Deployment creates a new ReplicaSet while managing the old one.
+
+2. Rolling Updates: Deployments update applications gradually by creating new Pods and terminating old ones. This helps keep the application available during updates, minimizing downtime.
+
+3. Rollbacks: If an update causes problems, a Deployment can return to a previous revision using kubectl rollout undo deployment/nginx-deployment. This restores the previous Pod template configuration.
+
+4. Scaling Pods: Deployments allow you to increase or decrease the number of running Pods to meet application demand. For example, kubectl scale deployment nginx-deployment --replicas=5 scales the Deployment to five replicas. In summary: Deployments simplify application management by controlling ReplicaSets, supporting rolling updates and rollbacks, and allowing easy scaling to maintain application availability and reliability.
 
 ---
 

@@ -20,7 +20,7 @@ Create and enter a dedicated directory for the NodePort Service lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/services/nodeport`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS1.png)
 
 ### Notes
 
@@ -44,13 +44,13 @@ Create a healthy NGINX Deployment that can act as the backend for the NodePort S
 
 #### Screenshot 2 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS2.png)
 
 ---
 
 #### Screenshot 3 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS3.png)
 
 ### Notes
 
@@ -78,13 +78,13 @@ Create a NodePort Service that exposes the NGINX application through a port on e
 
 #### Screenshot 4 — Completed `01-nginx-svc-nodeport.yaml` manifest
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS4.png)
 
 ---
 
 #### Screenshot 5 — Output showing the NodePort Service and its endpoints or EndpointSlices
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS5.png)
 
 ### Notes
 
@@ -116,13 +116,13 @@ Find a reachable node IP and access the NodePort Service.
 
 #### Screenshot 6 — Output of `kubectl get nodes -o wide`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS6.png)
 
 ---
 
 #### Screenshot 7 — Output showing the `tester` Pod running
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS8.png)
 
 ---
 
@@ -130,7 +130,7 @@ Add your screenshot here.
 
 If neither route is supported by your environment, include the failed request output and ready endpoint evidence, and explain the limitation in your Notes.
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS8.png)
 
 ### Notes
 
@@ -160,19 +160,19 @@ Complete the Evidence and Notes below only if you attempted this optional task.
 
 #### Screenshot 9 — `02-nginx-svc-selector-broken.yaml` showing the incorrect selector
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS9.png)
 
 ---
 
 #### Screenshot 10 — Empty endpoints or EndpointSlice output after applying the broken selector
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS10.png)
 
 ---
 
 #### Screenshot 11 — Restored endpoints or EndpointSlices after applying the original Service manifest
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS11.png)
 
 ### Notes
 
@@ -200,13 +200,13 @@ Delete one NGINX Pod and observe its replacement while the Service continues rou
 
 #### Screenshot 12 — Output of the Pod deletion command
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS12.png)
 
 ---
 
 #### Screenshot 13 — Output showing the replacement Pod and two running, ready Pods
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-08-SS13.png)
 
 ### Notes
 
@@ -236,11 +236,11 @@ Share what you learned about NodePort Services, backend Pods, and network access
 
 #### Screenshot 14 — Published LinkedIn post about your NodePort Service lab
 
-Add your screenshot here.
+![alt text](screenshots/linkedinpost-08.png)
 
 #### Linkedin post link
 
-Add your Linkdin post link.
+https://www.linkedin.com/feed/update/urn:li:activity:7526363120680779776/
 
 ---
 
@@ -260,21 +260,21 @@ Add your Linkdin post link.
 
 # Completion Checklist
 
-- [ ] Created and entered `~/k8s-labs/services/nodeport` (Screenshot 1)
-- [ ] Created and applied the NGINX Deployment manifest (Screenshot 2)
-- [ ] Confirmed successful rollout and two ready NGINX Pods (Screenshot 3)
-- [ ] Created the NodePort Service manifest (Screenshot 4)
-- [ ] Verified the Service and its endpoints or EndpointSlices (Screenshot 5)
-- [ ] Recorded the assigned or selected NodePort
-- [ ] Identified a node IP (Screenshot 6)
-- [ ] Confirmed that the `tester` Pod is running (Screenshot 7)
-- [ ] Tested NodePort access, or documented the environment limitation with evidence (Screenshot 8)
-- [ ] Optional: Tested and restored the Service selector (Screenshots 9–11)
-- [ ] Deleted one NGINX Pod (Screenshot 12)
-- [ ] Confirmed the replacement Pod and two running, ready Pods (Screenshot 13)
-- [ ] Completed all required Notes
-- [ ] Published the LinkedIn post (Screenshot 14)
-- [ ] No sensitive data exposed
+- [x] Created and entered `~/k8s-labs/services/nodeport` (Screenshot 1)
+- [x] Created and applied the NGINX Deployment manifest (Screenshot 2)
+- [x] Confirmed successful rollout and two ready NGINX Pods (Screenshot 3)
+- [x] Created the NodePort Service manifest (Screenshot 4)
+- [x] Verified the Service and its endpoints or EndpointSlices (Screenshot 5)
+- [x] Recorded the assigned or selected NodePort
+- [x] Identified a node IP (Screenshot 6)
+- [x] Confirmed that the `tester` Pod is running (Screenshot 7)
+- [x] Tested NodePort access, or documented the environment limitation with evidence (Screenshot 8)
+- [x] Optional: Tested and restored the Service selector (Screenshots 9–11)
+- [x] Deleted one NGINX Pod (Screenshot 12)
+- [x] Confirmed the replacement Pod and two running, ready Pods (Screenshot 13)
+- [x] Completed all required Notes
+- [x] Published the LinkedIn post (Screenshot 14)
+- [x] No sensitive data exposed
 
 ---
 

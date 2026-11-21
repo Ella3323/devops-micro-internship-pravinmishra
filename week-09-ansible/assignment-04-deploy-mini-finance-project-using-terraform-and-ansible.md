@@ -336,7 +336,7 @@ Confirm that the Mini Finance website is publicly accessible through the Azure V
 
 ### Website URL
 
-Add your deployed website URL below:
+
 
 ```text
 http://3.148.170.255

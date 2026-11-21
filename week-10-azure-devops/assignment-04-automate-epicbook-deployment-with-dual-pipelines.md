@@ -8,6 +8,8 @@ Part of the DevOps Micro Internship (DMI) with Agentic AI
 
 In this assignment, you will automate the EpicBook infrastructure and application deployment on Microsoft Azure using two repositories and two Azure DevOps pipelines. Terraform will provision the infrastructure, and Ansible will configure the servers, connect EpicBook to Azure Database for MySQL, and deploy the application through Nginx.
 
+For this assignment, I used AWS cloud
+
 ---
 
 # Task 0 — Verify Accounts, Tools, and Pipeline Capacity
@@ -172,15 +174,15 @@ Add your screenshot here.
 
 ## Frontend Application URL
 
-[Paste your final EpicBook application URL here.]
+http://35.169.117.158/
 
 ## Infrastructure Repository URL
 
-[Paste your Infrastructure Repository URL here.]
+https://github.com/Ella3323/infra-epicbook
 
 ## Application Repository URL
 
-[Paste your Application Repository URL here.]
+https://github.com/Ella3323/epicbook-ado
 
 ---
 
@@ -188,7 +190,7 @@ Add your screenshot here.
 
 Write a short explanation of why separate Infrastructure and Application Repositories were used.
 
-[Write your explanation here.]
+I used two repositories to separate infrastructure from application deployment. infra-epicbook holds the Terraform that builds the AWS environment: the VPC, subnets, security groups, two EC2 instances and a private RDS MySQL database. epicbook-ado holds the EpicBook application and the Ansible roles that configure the servers and deploy it. Each repository has its own Azure DevOps pipeline, its own approvals and its own secrets. The infrastructure pipeline needs the AWS credentials and a manual approval before anything is created. The application pipeline needs only the SSH key and the database password. Changing a button on the website never touches the network, and changing a firewall rule never redeploys the app. This also mirrors how real teams work, with an infrastructure team and an application team reviewing and releasing changes independently.
 
 ---
 
@@ -201,7 +203,7 @@ Write a short explanation of how the following non-sensitive Terraform outputs w
 * `backend_private_ip`
 * `mysql_fqdn`
 
-[Write your explanation here.]
+After the Infrastructure Pipeline applied successfully, I took four non-sensitive outputs: app_public_ip, backend_ansible_host, backend_private_ip and mysql_fqdn. I copied them by hand into the Application Repository. The two public IPs went into the Ansible inventory (hosts.ini) under the frontend and backend groups. The backend private IP and the database hostname went into group_vars/all.yml. Nginx uses the backend private IP for application traffic, while Ansible uses the backend public IP only for SSH. I committed the change to main, which triggered the Application Pipeline. Only these four values crossed between the repositories. No password, SSH key, AWS credential or Terraform state was copied. A mature setup would automate this step by publishing the outputs as a machine-readable artifact or writing them to a controlled configuration store.
 
 ---
 

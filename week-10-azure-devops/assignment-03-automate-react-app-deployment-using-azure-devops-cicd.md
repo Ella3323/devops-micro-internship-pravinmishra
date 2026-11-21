@@ -37,8 +37,7 @@ Add a screenshot of Azure Repos showing:
 * `main` branch
 * Project files
 
-Add your screenshot here.
-
+![alt text](ASSIGNTMENT3-SS1.png)
 ---
 
 # Task 2 — Provision and Configure the Target VM
@@ -81,7 +80,8 @@ Add a screenshot of the Azure Pipeline YAML open in the editor showing:
 * Publish stage
 * Deploy stage
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT3-SS2.png)
+
 
 > Do not expose passwords, private keys, tokens, or cloud credentials.
 
@@ -104,8 +104,8 @@ Add a screenshot of one Azure DevOps pipeline run showing all four stages succee
 * Publish
 * Deploy
 
-Add your screenshot here.
 
+![alt text](ASSIGNTMENT3-SS3.png)
 ---
 
 # Task 6 — Verify the Deployment on the VM
@@ -122,8 +122,7 @@ Add a screenshot of the pipeline SSH verification log or VM terminal showing the
 
 `/var/www/html`
 
-Add your screenshot here.
-
+![alt text](ASSIGNTMENT3-SS4.png)
 ---
 
 # Task 7 — Verify the Website and Automatic Trigger
@@ -143,7 +142,7 @@ Add a browser screenshot showing:
 * Your Full Name
 * Deployment date
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT3-SS5.png)
 
 ## Final Application URL
 

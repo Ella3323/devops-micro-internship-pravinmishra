@@ -54,15 +54,15 @@ Add your screenshot here.
 
 **1. What proves the selected Pods are ready, not merely running?**
 
-Add your answer here.
+The READY column showed 1/1 for both backend Pods, meaning each container passed its readiness probe (an HTTP GET to / on port 3001). STATUS: Running only means the container process started. 1/1 means Kubernetes has confirmed the application can actually serve requests.
 
 **2. What proves the Service has ready backends?**
 
-Add your answer here.
+The EndpointSlice for backend-service listed both backend Pod IPs with ready: true on port 3001. The Service only routes traffic to endpoints marked ready, so this shows it had working backends to send requests to.
 
 **3. Why must the original image be recorded before incident simulation?**
 
-Add your answer here.
+Recovery means restoring the exact known-good configuration. Recording pamela506/book-review-backend:v1 before breaking anything gave me a precise rollback target, instead of guessing which tag used to work.
 
 ---
 
@@ -82,15 +82,15 @@ Add your screenshot here.
 
 **1. Why does Claude need project-specific cluster rules?**
 
-Add your answer here.
+Without them, Claude doesn’t know which cluster, namespace, workload or labels belong to this lab, and could look at, or suggest changes to, the wrong resources. CLAUDE.md records the context (eks-lb-lab), the namespace (book-review), the selector (app=backend) and the Service, so its analysis stays scoped to my application.
 
 **2. Why must a human execute recovery commands?**
 
-Add your answer here.
+Recovery changes a live system and can have side effects that the evidence doesn’t show, such as dropping traffic, restarting dependent services or applying the wrong fix. A human reviews the suggestion, checks it against the evidence, and takes responsibility for the change. Claude advises; the engineer acts.
 
 **3. Which rule prevents an unsupported diagnosis?**
 
-Add your answer here.
+The evidence-based conclusions rule in CLAUDE.md: every cause Claude states must be supported by evidence in the triage report. When the report doesn’t support a cause, Claude must say so rather than guess. In my recovery run, for example, Claude noted the report didn’t show the Deployment’s image, so it gave a read-only command to confirm it instead of assuming.
 
 ---
 
@@ -110,15 +110,15 @@ Add your screenshot here.
 
 **1. Which part represents the Gather phase?**
 
-Add your answer here.
+The five read-only checks (Pod status, readiness, restarts, recent events and Service backends) run by the Bash script. They collect facts from the cluster without changing anything.
 
 **2. How did you verify that Claude did not change anything?**
 
-Add your answer here.
+Claude’s tool activity showed “Listed 1 directory, ran 4 shell commands”, and all four were read-only kubectl get commands. It stated that it made no changes and created or edited no files. The workspace still held only the same files, and the backend Pods, image (pamela506/book-review-backend:v1) and ready endpoints were unchanged.s
 
 **3. Why is planning before coding useful for incident triage?**
 
-Add your answer here.
+It confirms which signals will be checked, and that every check is read-only, before anything runs against a cluster. During an incident, a clear plan avoids missed checks and accidental changes.
 
 ---
 
@@ -156,19 +156,19 @@ Add your screenshot here.
 
 **1. Why must the script fail when no Pods match the configured selector?**
 
-Add your answer here.
+Zero matching Pods means either the selector is wrong or the workload is gone. If the script reported success, every check would pass on an empty list and hide a real outage. Failing makes the problem visible.
 
 **2. How does the readiness check detect a running but unready Pod?**
 
-Add your answer here.
+It reads the READY column from kubectl get pods (for example 1/1 or 0/1) and compares the number of ready containers with the number of desired containers (script line 109). If they differ, or the ready count is 0, the Pod is reported as a FAIL, even when its STATUS shows Running.
 
 **3. Why are Service backends checked separately from Pod health?**
 
-Add your answer here.
+Healthy Pods don’t guarantee working traffic. If the Service selector doesn’t match the Pod labels, or no Pod is marked ready, the EndpointSlice has no ready addresses and users get errors. Checking the backends confirms traffic can actually reach the Pods.
 
 **4. What do exit codes 0, 1, and 2 represent?**
 
-Add your answer here.
+0 means HEALTHY: every check passed. 1 means WARN: no failures, but something needs attention, such as past restarts or warning events. 2 means FAIL: at least one check failed, such as no ready Pods, a failed image pull or no ready Service backends. The exit code lets other tools act on the result automatically.
 
 ---
 
@@ -194,15 +194,15 @@ Add your screenshot here.
 
 **1. What is the baseline status?**
 
-Add your answer here.
+HEALTHY: 6 PASS (the preflight plus the five checks), 0 WARN and 0 FAIL, with a captured exit code of 0.
 
 **2. Which evidence proves the Service has a ready backend?**
 
-Add your answer here.
+The Service-backends check listed EndpointSlice backend-service-jsv5l on port 3001, with backend-6bd5bf5bbc-46nbp (192.168.10.26) and backend-6bd5bf5bbc-kg57h (192.168.5.13), both ready=true. It reported [PASS] Service 'backend-service' has ready backend(s)
 
 **3. What is the difference between a warning and a failure?**
 
-Add your answer here.
+A warning is a condition worth reviewing that doesn’t stop the service, such as a restart that has since recovered or an old warning event. A failure means the workload isn’t serving correctly right now, such as Pods not ready, an image that can’t be pulled, or a Service with no ready backends.
 
 ---
 
@@ -228,15 +228,15 @@ Add your screenshot here.
 
 **1. What does Bash do in this workflow?**
 
-Add your answer here.
+It gathers the evidence: it runs the read-only kubectl checks, produces the report, and returns an exit code. Its output is deterministic and repeatable.
 
 **2. What does Claude do in this workflow?**
 
-Add your answer here.
+It analyzes the report: it explains what each result means, identifies the most likely cause from the evidence, and suggests a manual recovery command for me to review. It doesn’t execute anything
 
 **3. Why are instructions alone insufficient to guarantee read-only access?**
 
-Add your answer here.
+Instructions guide behaviour but don’t enforce it: a misread instruction or a mistake could still lead to a write command. Real enforcement comes from permissions, such as a read-only RBAC role for the kubeconfig, or tool restrictions that block write commands. Instructions plus human review reduce risk; only access controls guarantee it.
 
 ---
 
@@ -268,19 +268,19 @@ Add your screenshot here.
 
 **1. Which failure did you choose?**
 
-Add your answer here.
+An invalid image. In a regular terminal, I changed the backend container’s image to a tag that doesn’t exist: kubectl set image deployment/backend backend=pamela506/book-review-backend:does-not-exist -n book-review.
 
 **2. Which checks failed, and what evidence proved it?**
 
-Add your answer here.
+The report showed FAIL with exit code 2 (3 PASS, 1 WARN, 2 FAIL). The Pod status check failed because the new Pod backend-7667d8b889-xdmnq was in ImagePullBackOff. The readiness check failed because the same Pod was 0/1, and its EndpointSlice entry was ready=false. The events check raised a WARN, showing Failed to pull image "pamela506/book-review-backend:does-not-exist" … not found, followed by ErrImagePull and ImagePullBackOff.
 
 **3. Did Claude execute recovery? Why is that important?**
 
-Add your answer here.
+No. Claude worked in manual mode, and I approved only the read-only triage script. It suggested kubectl set image deployment/backend backend=pamela506/book-review-backend:v1 -n book-review as text and stated “I haven’t run it”. This matters because a cluster change can have effects the report doesn’t show, so the engineer must review it, decide, and take responsibility.
 
 **4. Why might the Service retain ready backends during the incident?**
 
-Add your answer here.
+After the rollout completed, both backend Pods were 1/1 Running with 0 restarts, the failed Pod backend-7667d8b889-xdmnq was gone, the Deployment image was pamela506/book-review-backend:v1, and the EndpointSlice listed both Pods with ready=true. The second triage report showed 0 FAIL (5 PASS, 1 WARN, exit code 1), and the only warning was the historical image-pull events.
 
 ---
 
@@ -318,19 +318,19 @@ Add your screenshot here.
 
 **1. What manual recovery action did you execute?**
 
-Add your answer here.
+kubectl set image deployment/backend backend=pamela506/book-review-backend:v1 -n book-review, then kubectl rollout status deployment/backend until the rollout completed.
 
 **2. What proves the workload recovered?**
 
-Add your answer here.
+Both backend Pods showed 1/1 Running with the v1 image, the EndpointSlice listed both with ready: true, and the second triage report ended HEALTHY with exit code 0.
 
 **3. Why is the second triage run necessary?**
 
-Add your answer here.
+A completed rollout shows the change was applied, but not that every health signal is good. The second run checks all five signals again with the same method as the baseline, giving evidence-based proof of recovery.
 
 **4. Why should AI not automatically restart every failing production workload?**
 
-Add your answer here.
+A restart can hide the root cause, interrupt users, or make things worse: restarting Pods with a bad image or broken config just repeats the failure. Some failures need a rollback, a config fix or escalation instead. A human weighs the impact and chooses the right action.
 
 ### Remaining WARN Results
 
@@ -350,11 +350,11 @@ Share the incident-triage workflow you completed and explain the role of human c
 
 #### Screenshot 20 — Published LinkedIn post about your Kubernetes incident-triage workflow
 
-Add your screenshot here.
+![alt text](screenshots/linkedinpost-11.png)
 
 ### LinkedIn Post URL
 
-Add your published LinkedIn post URL here.
+https://www.linkedin.com/feed/update/urn:li:activity:7528975074314334208/
 
 ---
 
@@ -388,25 +388,25 @@ Your `incident-summary.md` must contain:
 
 Summarize the evidence and the supported cause of the incident.
 
-Add your summary here.
+The failure report (reports/incident-failure-report.txt) showed FAIL with exit code 2: the new backend Pod backend-7667d8b889-xdmnq was in ImagePullBackOff and 0/1 Ready, and the namespace events showed Failed to pull image "pamela506/book-review-backend:does-not-exist" … not found. The two older backend Pods stayed ready and kept serving. The supported cause was an image tag that does not exist on Docker Hub, so the new Pod could never start.
 
 ## Manual Recovery
 
 Describe the command or configuration change you performed.
 
-Add your summary here.
+In a regular terminal, I restored the original image recorded in lab-config.md with kubectl set image deployment/backend backend=pamela506/book-review-backend:v1 -n book-review, and waited for kubectl rollout status deployment/backend -n book-review --timeout=180s to report success.
 
 ## Verification
 
 Explain how the recovery report and Kubernetes outputs confirmed recovery.
 
-Add your summary here.
+kubectl get pods showed both backend Pods 1/1 Running with the failed Pod removed; the EndpointSlice listed both as ready: true; and the Deployment image was :v1. A second /k8s-triage run, saved as reports/recovery-report.txt, showed 0 FAIL (5 PASS, 1 WARN), with the WARN explained as historical image-pull events.
 
 ## Safety Decision
 
 Explain how you kept Claude’s role limited to evidence gathering and analysis.
 
-Add your summary here.
+Claude’s role was limited to running the read-only triage script and analyzing its report. CLAUDE.md and SKILL.md forbid cluster changes and require evidence for every conclusion. I kept Claude Code in manual mode, approved only scripts/k8s-triage.sh, and would have denied any cluster-changing request. I applied both the failure and the recovery myself in a separate terminal, on my personal lab cluster.
 
 ---
 
@@ -428,32 +428,32 @@ Add your summary here.
 
 # Completion Checklist
 
-- [ ] Confirmed the personal lab context
-- [ ] Discovered and recorded application configuration
-- [ ] Recorded the original working image
-- [ ] Captured healthy Pods and ready Service backends (Screenshot 1)
-- [ ] Created the workspace (Screenshot 2)
-- [ ] Configured CLAUDE.md (Screenshot 3)
-- [ ] Reviewed the five-check triage plan (Screenshot 4)
-- [ ] Configured and reviewed the supplied script (Screenshots 5–7)
-- [ ] Passed Bash syntax validation and set executable permission (Screenshot 8)
-- [ ] Captured a baseline report with no FAIL (Screenshot 9)
-- [ ] Captured the correct exit code (Screenshot 10)
-- [ ] Configured and invoked `/k8s-triage` (Screenshots 11–12)
-- [ ] Simulated one controlled incident manually (Screenshot 13)
-- [ ] Reviewed Claude’s failed-state analysis (Screenshot 14)
-- [ ] Saved failure evidence before recovery (Screenshot 15)
-- [ ] Executed recovery manually and waited for rollout completion
-- [ ] Confirmed recovered Pods and ready Service backends (Screenshot 16)
-- [ ] Captured recovery analysis with no FAIL (Screenshot 17)
-- [ ] Explained any remaining warnings
-- [ ] Saved failure and recovery reports (Screenshot 18)
-- [ ] Completed the seven-section incident summary (Screenshot 19)
-- [ ] Answered all Notes questions
-- [ ] Published the LinkedIn post (Screenshot 20)
-- [ ] Included the LinkedIn post URL
-- [ ] Included all required project files
-- [ ] Checked that no sensitive information is exposed
+- [x] Confirmed the personal lab context
+- [x] Discovered and recorded application configuration
+- [x] Recorded the original working image
+- [x] Captured healthy Pods and ready Service backends (Screenshot 1)
+- [x] Created the workspace (Screenshot 2)
+- [x] Configured CLAUDE.md (Screenshot 3)
+- [x] Reviewed the five-check triage plan (Screenshot 4)
+- [x] Configured and reviewed the supplied script (Screenshots 5–7)
+- [x] Passed Bash syntax validation and set executable permission (Screenshot 8)
+- [x] Captured a baseline report with no FAIL (Screenshot 9)
+- [x] Captured the correct exit code (Screenshot 10)
+- [x] Configured and invoked `/k8s-triage` (Screenshots 11–12)
+- [x] Simulated one controlled incident manually (Screenshot 13)
+- [x] Reviewed Claude’s failed-state analysis (Screenshot 14)
+- [x] Saved failure evidence before recovery (Screenshot 15)
+- [x] Executed recovery manually and waited for rollout completion
+- [x] Confirmed recovered Pods and ready Service backends (Screenshot 16)
+- [x] Captured recovery analysis with no FAIL (Screenshot 17)
+- [x] Explained any remaining warnings
+- [x] Saved failure and recovery reports (Screenshot 18)
+- [x] Completed the seven-section incident summary (Screenshot 19)
+- [x] Answered all Notes questions
+- [x] Published the LinkedIn post (Screenshot 20)
+- [x] Included the LinkedIn post URL
+- [x] Included all required project files
+- [x] Checked that no sensitive information is exposed
 
 ---
 

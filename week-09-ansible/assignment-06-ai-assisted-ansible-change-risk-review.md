@@ -22,19 +22,19 @@ Confirm that your previous EpicBook Ansible project is working before creating t
 
 #### Screenshot 1 — Output of `ansible web -i inventory.ini -m ping`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS1.png)
 
 ---
 
 #### Screenshot 2 — Output of `ansible-playbook -i inventory.ini site.yml --syntax-check`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS2.png)
 
 ---
 
 #### Screenshot 3 — Output of `pwd` and `find . -maxdepth 4 -type d | sort`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS3.png)
 
 ---
 
@@ -64,7 +64,7 @@ Create a `CLAUDE.md` file that tells Claude Code how this project must behave.
 
 #### Screenshot 4 — `CLAUDE.md` open in VS Code or terminal showing the safety rules
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS4.png)
 
 ---
 
@@ -100,7 +100,7 @@ Use Claude Code to produce a read-only plan before writing the Bash script.
 
 #### Screenshot 5 — Claude Code showing the four-category risk-classification plan
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS5.png)
 
 ---
 
@@ -136,25 +136,25 @@ Create a Bash script that runs an Ansible dry run and classifies risky changes.
 
 #### Screenshot 6 — Top section of `ansible-check-review.sh` showing `full_name`, `playbook_path`, `inventory_path`, and the `checks` array
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS6.png)
 
 ---
 
 #### Screenshot 7 — Middle section showing `extract_changed_tasks` and `check_tasks_matching_pattern`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS7.png)
 
 ---
 
 #### Screenshot 8 — Bottom section showing the loop, summary, and exit behavior
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS8.png)
 
 ---
 
 #### Screenshot 9 — Output of `bash -n ansible-check-review.sh` and `ls -l ansible-check-review.sh`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS9.png)
 
 ---
 
@@ -196,13 +196,13 @@ Run the script against your current EpicBook playbook and confirm the baseline r
 
 #### Screenshot 10 — Output of `./ansible-check-review.sh`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS10.png)
 
 ---
 
 #### Screenshot 11 — Output of `echo "Captured Exit Code: $script_exit_code"` and `cat reports/ansible-risk-report.txt`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS11.png)
 
 ---
 
@@ -243,13 +243,16 @@ Turn the Bash script into a reusable Claude Code skill called `/ansible-risk-rev
 
 #### Screenshot 12 — `SKILL.md` showing the frontmatter, allowed tools, and safety rules
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS12.png)
 
 ---
 
 #### Screenshot 13 — Claude Code output after running `/ansible-risk-review`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS13.png)
+![alt text](screenshots/ASSIGNMENT6-SS13b.png)
+![alt text](screenshots/ASSIGNMENT6-SS13c.png)
+
 
 ---
 
@@ -297,25 +300,25 @@ Add a small controlled risky change in your lab playbook and confirm the script 
 
 #### Screenshot 14 — The added risky task inside the role file
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS14.png)
 
 ---
 
 #### Screenshot 15 — Output of `./ansible-check-review.sh`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS15.png)
 
 ---
 
 #### Screenshot 16 — Claude Code `/ansible-risk-review` output showing the risky finding
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS16.png)
 
 ---
 
 #### Screenshot 17 — Output of `cat reports/risky-change-report.txt`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS17.png)
 
 ---
 
@@ -369,7 +372,7 @@ Add your screenshot here.
 
 #### Screenshot 19 — Output of `ansible web -i inventory.ini -m ping`
 
-Add your screenshot here.
+
 
 ---
 
@@ -468,22 +471,22 @@ Confirm that the following files are included in your GitHub repository or assig
 
 # Completion Checklist
 
-- [ ] Task 1: EpicBook connectivity confirmed and workspace created
-- [ ] Task 2: `CLAUDE.md` created with safety rules
-- [ ] Task 3: Claude Code produced a read-only risk-review plan
-- [ ] Task 4: `ansible-check-review.sh` created and syntax checked
-- [ ] Task 5: Baseline dry-run review completed
-- [ ] Task 6: Claude Code `/ansible-risk-review` skill created and tested
-- [ ] Task 7: Controlled risky change introduced and detected
-- [ ] Task 8: Human applied the change and verified the result
-- [ ] Risky-change report saved
-- [ ] Post-apply report saved
-- [ ] Change summary completed
-- [ ] All screenshots added
-- [ ] All notes answered
-- [ ] LinkedIn post published
-- [ ] LinkedIn post URL added
-- [ ] No sensitive information exposed
+- [x] Task 1: EpicBook connectivity confirmed and workspace created
+- [x] Task 2: `CLAUDE.md` created with safety rules
+- [x] Task 3: Claude Code produced a read-only risk-review plan
+- [x] Task 4: `ansible-check-review.sh` created and syntax checked
+- [x] Task 5: Baseline dry-run review completed
+- [x] Task 6: Claude Code `/ansible-risk-review` skill created and tested
+- [x] Task 7: Controlled risky change introduced and detected
+- [x] Task 8: Human applied the change and verified the result
+- [x] Risky-change report saved
+- [x] Post-apply report saved
+- [x] Change summary completed
+- [x] All screenshots added
+- [x] All notes answered
+- [x] LinkedIn post published
+- [x] LinkedIn post URL added
+- [x] No sensitive information exposed
 
 ---
 
