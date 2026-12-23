@@ -54,9 +54,9 @@ Confirm the Book Review App loads through the public ALB DNS name.
 
 #### Public ALB DNS
 
-Paste your public ALB DNS name here:
 
-`Add your URL here`
+
+http://book-review-webAlb-1335894707.us-east-1.elb.amazonaws.com
 
 ---
 

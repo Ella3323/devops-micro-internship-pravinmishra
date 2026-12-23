@@ -186,7 +186,7 @@ Add a screenshot of SSH terminal showing successful connection to the Azure VM a
 
 Add a screenshot of the terminal showing that the Nginx service is running successfully.
 
-Add your screenshot here.
+
 
 ---
 

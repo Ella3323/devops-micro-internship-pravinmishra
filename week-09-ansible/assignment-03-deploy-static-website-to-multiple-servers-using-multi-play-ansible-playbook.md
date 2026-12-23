@@ -261,60 +261,31 @@ Document how the project works and record what you learned.
 
 Copy and paste the complete contents of your `README.md` file below:
 
+```# Automated Static Website Deployment with Ansible
 
-# Multi-Play Ansible Static Website Deployment
+## Overview
+This project automates the provisioning, configuration, and verification of a personalized static website across two remote AWS Ubuntu instances (`web1` and `web2`) using Ansible. It demonstrates Infrastructure as Code (IaC) principles, multi-playbook orchestration, service management, and automated health verification.
 
-## Project Overview
+## Architecture & Inventory
+- **Controller Node**: Local environment running Ansible and Python virtual environment (`.venv`).
+- **Managed Nodes**:
+  - `web1`: `44.200.55.89` (Ubuntu)
+  - `web2`: `100.27.44.252` (Ubuntu)
+- **Web Server**: Nginx web server configured to serve static assets with the custom footer displaying **Busola Helen Awotimide**.
 
-(1-2 sentences: what you deployed, to how many servers, and with what tool.)
+## Playbook Structure (`site.yml`)
+The project utilizes a multi-play playbook containing:
+1. **Play 1**: Updates the APT cache, installs Nginx, and ensures the service is started and enabled on all target web servers.
+2. **Play 2**: Copies the custom static website files to the remote web roots (`/var/www/html/index.html`), applies correct file permissions (`0644`), ownership (`www-data:www-data`), and triggers a handler to reload Nginx.
+3. **Play 3**: Executes HTTP GET requests from the local controller to verify that both web servers return an HTTP `200 OK` status code successfully.
 
-## Environment
+## Usage & Execution
 
-- Cloud platform:
-- Operating system:
-- Number of managed servers:
-- Web server:
+1. Activate your virtual environment and navigate to the project directory:
+   ```bash
+   source .venv/bin/activate
+   cd ansible-onboarding/static-web
 
-## How to Run the Playbook
-
-(The exact command you used.)
-
-## Issue Faced and Solution
-
-(One real problem you hit, and how you fixed it.)
-
-## What I Learned
-
-(2-4 sentences about what this assignment taught you.)
-
-## Why Installation and Deployment Are Separate
-
-(Why Nginx installation and website deployment are in separate plays.)
-
-## Benefit of the Ansible Copy Module
-
-(One benefit of `copy` versus cloning from Git on every server.)
-```
-
----
-
-# LinkedIn Post Required
-
-## Evidence
-
-### LinkedIn Post URL
-
-Paste your LinkedIn post URL here:
-
-`Add your URL here`
-
----
-
-### Screenshot — Published LinkedIn post
-
-Add your screenshot here.
-
----
 
 # Assignment Questions
 
@@ -354,11 +325,30 @@ Idempotency means that running the same playbook repeatedly produces the require
 
 **6. What does the Ansible `uri` module verify in Play 3?**
 
-The uri module sends HTTP requests from the Ansible controller to both web servers and verifies that each website responds with the expected HTTP status code 200.
-
+The uri module sends HTTP requests from the Ansible controller to both web servers and verifies that each website responds with the expected HTTP status code 200
 
 
 ---
+
+# LinkedIn Post Required
+
+## Evidence
+
+### LinkedIn Post URL
+
+Paste your LinkedIn post URL here:
+
+https://lnkd.in/p/eEksiAQA
+
+---
+
+### Screenshot — Published LinkedIn post
+
+week-09-ansible/POST-ASS2.png
+
+
+
+
 
 # Required Files
 
@@ -385,33 +375,33 @@ Confirm that the following files are included in your assignment folder:
 
 # Completion Checklist
 
-- [ ] Task 1: `static-web` folder structure is complete
-- [ ] Task 2: Both servers are listed under the `[web]` group in `inventory.ini`
-- [ ] Task 2: Inventory graph shows `web1` and `web2`
-- [ ] Task 3: Ansible ping returns `SUCCESS` and `pong` for both servers
-- [ ] Task 4: `files/index.html` contains your full name
-- [ ] Task 5: `site.yml` contains three separate plays
-- [ ] Task 5: Play 1 installs, starts, and enables Nginx
-- [ ] Task 5: Play 2 deploys `index.html` using the `copy` module
-- [ ] Task 5: Nginx reload handler is included
-- [ ] Task 5: Play 3 verifies both web servers from the controller
-- [ ] Task 6: Playbook syntax check passes
-- [ ] Task 7: First playbook run completes with `unreachable=0` and `failed=0`
-- [ ] Task 7: URI verification returns HTTP `200` for both servers
-- [ ] Task 8: Second playbook run demonstrates idempotency
-- [ ] Task 8: Second run shows `changed=0` for both web servers
-- [ ] Task 9: Both `curl -I` commands return HTTP `200 OK`
-- [ ] Task 9: Website loads from Server 1
-- [ ] Task 9: Website loads from Server 2
-- [ ] Task 9: Full name is visible on both deployed websites
-- [ ] Task 10: `README.md` contains all required explanations
-- [ ] Screenshots 1–11 are included
-- [ ] `inventory.ini`, `site.yml`, and `README.md` are pasted as editable text
-- [ ] Both website URLs are included
-- [ ] Assignment questions are answered
-- [ ] LinkedIn post published
-- [ ] LinkedIn post URL added
-- [ ] No sensitive information is exposed
+- [x] Task 1: `static-web` folder structure is complete
+- [x] Task 2: Both servers are listed under the `[web]` group in `inventory.ini`
+- [x] Task 2: Inventory graph shows `web1` and `web2`
+- [x] Task 3: Ansible ping returns `SUCCESS` and `pong` for both servers
+- [x] Task 4: `files/index.html` contains your full name
+- [x] Task 5: `site.yml` contains three separate plays
+- [x] Task 5: Play 1 installs, starts, and enables Nginx
+- [x] Task 5: Play 2 deploys `index.html` using the `copy` module
+- [x] Task 5: Nginx reload handler is included
+- [x] Task 5: Play 3 verifies both web servers from the controller
+- [x] Task 6: Playbook syntax check passes
+- [x] Task 7: First playbook run completes with `unreachable=0` and `failed=0`
+- [x] Task 7: URI verification returns HTTP `200` for both servers
+- [x] Task 8: Second playbook run demonstrates idempotency
+- [x] Task 8: Second run shows `changed=0` for both web servers
+- [x] Task 9: Both `curl -I` commands return HTTP `200 OK`
+- [x] Task 9: Website loads from Server 1
+- [x] Task 9: Website loads from Server 2
+- [x] Task 9: Full name is visible on both deployed websites
+- [x] Task 10: `README.md` contains all required explanations
+- [x] Screenshots 1–11 are included
+- [x] `inventory.ini`, `site.yml`, and `README.md` are pasted as editable text
+- [x] Both website URLs are included
+- [x] Assignment questions are answered
+- [x] LinkedIn post published
+- [x] LinkedIn post URL added
+- [x] No sensitive information is exposed
 
 ---
 

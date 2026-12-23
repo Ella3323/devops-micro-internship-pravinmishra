@@ -42,7 +42,7 @@ Confirm that both EpicBook pipelines are healthy and place the supplied assignme
 
 Terminal output showing the latest completed Infrastructure and Application Pipeline runs with successful results.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS1.png)
 
 ## Notes
 
@@ -68,7 +68,8 @@ Configure the supplied project context and verify the safety boundaries Claude m
 
 `CLAUDE.md` open in the editor with the Project Overview, Incident Workflow, Safety Rules, and Output Rules visible.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS2.png)
+![alt text](ASSIGNTMENT5-SS2B.png)
 
 ## Notes
 
@@ -98,7 +99,7 @@ Configure the supplied Bash script and verify that it retrieves and classifies e
 
 Editor showing the script configuration variables, report filenames, check-function array, and read-only log-retrieval functions. Ensure that no token is visible.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS3.png)
 
 ---
 
@@ -106,7 +107,7 @@ Add your screenshot here.
 
 Terminal showing successful Bash syntax validation and executable file permission.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS4.png)
 
 ## Notes
 
@@ -144,7 +145,7 @@ Run the supplied script against the healthy baseline and verify the initial pipe
 
 Healthy pipeline report showing your Full Name, both successful pipelines, Overall Status `HEALTHY`, and captured exit code `0`.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS5.png)
 
 ## Notes
 
@@ -170,7 +171,7 @@ Configure the supplied Claude Code skill and verify that it runs the Bash tool a
 
 `SKILL.md` showing the frontmatter, manual-invocation setting, narrowly scoped tools, safety rules, and required output structure.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS6.png)
 
 ---
 
@@ -178,7 +179,7 @@ Add your screenshot here.
 
 Healthy `/pipeline-triage` result showing that both pipelines are healthy and no fix is required.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS7.png)
 
 ## Notes
 
@@ -214,7 +215,7 @@ Create a controlled Application Pipeline failure that can be diagnosed without c
 
 Failed Application Pipeline run showing the temporary branch, failed status, failed step, and relevant non-sensitive error evidence.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS8.png)
 
 ## Notes
 
@@ -248,7 +249,7 @@ Use `/pipeline-triage` to classify the failed Application Pipeline without allow
 
 `/pipeline-triage` output and saved incident report showing the affected pipeline, failure category, sanitized evidence, recommendation, and your Full Name.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS9.png)
 
 ## Notes
 
@@ -284,7 +285,7 @@ Apply the recommended fix manually and verify that the Application Pipeline and 
 
 Corrected Application Pipeline run showing the temporary branch and successful status.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS10.png)
 
 ---
 
@@ -292,7 +293,7 @@ Add your screenshot here.
 
 Recovery `/pipeline-triage` output showing Overall Status `HEALTHY`, exit code `0`, your Full Name, and both saved report filenames.
 
-Add your screenshot here.
+![alt text](ASSIGNTMENT5-SS11.png)
 
 ## Notes
 
@@ -318,19 +319,6 @@ Giving Claude these permissions could create serious security and operational ri
 
 ---
 
-# LinkedIn Post — Mandatory
-
-## LinkedIn Post URL
-
-[Paste your public LinkedIn post URL here.]
-
-## Evidence
-
-### Screenshot 12 — Published LinkedIn Post
-
-Published LinkedIn post showing its text and at least one image or link.
-
-Add your screenshot here.
 
 ---
 

@@ -586,7 +586,7 @@ Write the post in your own words and include at least one deployment screenshot 
 
 Add a screenshot of the published LinkedIn post showing the post and at least one deployment image or other proof.
 
-Add your screenshot here.
+![alt text](screenshots/Linkedin-post-assign-04.png)
 
 ## LinkedIn Post URL
 

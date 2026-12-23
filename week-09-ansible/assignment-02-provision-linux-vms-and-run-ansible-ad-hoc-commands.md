@@ -36,7 +36,6 @@ This project will use the Git repository and Ansible controller prepared in Assi
 
 ### Notes
 
-Add your task notes here.
 
 ---
 
@@ -221,7 +220,7 @@ Executed an Ansible ad-hoc command targeting the web group to verify runtime ser
 
 Paste your LinkedIn post URL here:
 
-![alt text](image.png)
+https://lnkd.in/p/eEksiAQA
 
 ---
 

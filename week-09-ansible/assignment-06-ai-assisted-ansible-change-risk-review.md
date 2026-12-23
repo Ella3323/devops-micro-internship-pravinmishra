@@ -366,7 +366,7 @@ Review the risky-change report, apply the playbook manually as the human operato
 
 #### Screenshot 18 — Output of the real playbook run showing the final recap with `failed=0`
 
-Add your screenshot here.
+![alt text](screenshots/Ass-18.png)
 
 ---
 
@@ -378,19 +378,19 @@ Add your screenshot here.
 
 #### Screenshot 20 — Second `/ansible-risk-review` output after applying the change
 
-Add your screenshot here.
+![alt text](screenshots/Ass-20a.png)
 
 ---
 
 #### Screenshot 21 — Output of `ls -lah reports`
 
-Add your screenshot here.
+
 
 ---
 
 #### Screenshot 22 — `change-summary.md` showing all required sections and your Full Name
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT6-SS16b.png)
 
 ---
 

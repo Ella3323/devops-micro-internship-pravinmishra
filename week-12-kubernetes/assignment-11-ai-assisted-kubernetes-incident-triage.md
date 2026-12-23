@@ -42,13 +42,13 @@ Identify the actual application configuration and prove that the selected worklo
 
 #### Screenshot 1 — Healthy Pods and ready Service backends
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS1.png)
 
 ---
 
 #### Screenshot 2 — Workspace directory structure
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS2.png)
 
 ### Notes
 
@@ -76,7 +76,7 @@ Define the project configuration, incident workflow, and safety boundary for Cla
 
 #### Screenshot 3 — CLAUDE.md showing application configuration, workflow, safety rules, and output rules
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS3.png)
 
 ### Notes
 
@@ -104,7 +104,7 @@ Ask Claude Code to explain the five health checks before running the supplied sc
 
 #### Screenshot 4 — Claude Code showing the five-check read-only plan
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS4.png)
 
 ### Notes
 
@@ -132,25 +132,25 @@ Configure the supplied triage script for the selected workload and validate its 
 
 #### Screenshot 5 — Script configuration variables and checks array
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS5.png)
 
 ---
 
 #### Screenshot 6 — Functions for status, readiness, restarts, events, and Service backends
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS6.png)
 
 ---
 
 #### Screenshot 7 — Preflight, summary, and exit-code logic
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS7.png)
 
 ---
 
 #### Screenshot 8 — Successful syntax validation and executable permission
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS8.png)
 
 ### Notes
 
@@ -182,13 +182,13 @@ Run the script on the healthy application and confirm that it contains no failed
 
 #### Screenshot 9 — Baseline report showing your full name and all checks
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS9.png)
 
 ---
 
 #### Screenshot 10 — Captured exit code and final summary
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS10.png)
 
 ### Notes
 
@@ -216,13 +216,13 @@ Connect the Bash script to a manually invoked Claude Code evidence-analysis work
 
 #### Screenshot 11 — SKILL.md showing frontmatter and safety rules
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS11.png)
 
 ---
 
 #### Screenshot 12 — Baseline `/k8s-triage` analysis
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS12.png)
 
 ### Notes
 
@@ -250,19 +250,19 @@ Create one controlled failure, save its evidence, and let Claude analyze it with
 
 #### Screenshot 13 — Failed or unready Pod evidence and current Service backends
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS13.png)
 
 ---
 
 #### Screenshot 14 — Failed `/k8s-triage` analysis with evidence and a suggested manual recovery command
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS14.png)
 
 ---
 
 #### Screenshot 15 — Saved `incident-failure-report.txt`
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS15.png)
 
 ### Notes
 
@@ -294,25 +294,25 @@ Restore the healthy configuration yourself and verify recovery using a second tr
 
 #### Screenshot 16 — Recovered Pods and ready Service backends
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS16.png)
 
 ---
 
 #### Screenshot 17 — Recovered `/k8s-triage` analysis
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS17.png)
 
 ---
 
 #### Screenshot 18 — Reports directory showing failure and recovery reports
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS18.png)
 
 ---
 
 #### Screenshot 19 — `incident-summary.md` with all required sections
 
-Add your screenshot here.
+![alt text](screenshots/ASSIGNMENT-11-SS19.png)
 
 ### Notes
 

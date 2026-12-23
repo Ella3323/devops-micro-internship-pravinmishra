@@ -584,13 +584,13 @@ PM2 initially started the application without loading database environment varia
 
 Paste your LinkedIn post URL here:
 
-`Add your URL here`
+https://www.linkedin.com/posts/pamela-ezeotika_aws-terraform-ansible-activity-7541311703087579136-8MC-?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEDjJUYBrDNdac3TpJMBKPF08Q4-AeIrB8E
 
 ---
 
 #### Screenshot — Published LinkedIn post
+![alt text](screenshots/POST-ASS5.png)
 
-Add your screenshot here.
 
 ---
 
